@@ -106,9 +106,15 @@ const JobPage = ({ deleteJob }) => {
 };
 
 const jobLoader = async ({ params }) => {
-  const res = await fetch(`/api/jobs/${params.id}`);
-  const data = res.json();
-  return data;
+  try {
+    const res = await fetch(`/api/jobs/${params.id}`);
+    const data = await res.json();
+    return data;
+  } catch (error) {
+    const { JOBS } = await import('../constants/jobs');
+    const job = JOBS.find((j) => j.id === params.id);
+    return job;
+  }
 };
 
 export { JobPage as default, jobLoader };

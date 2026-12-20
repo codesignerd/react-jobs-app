@@ -18,34 +18,43 @@ import JobPage, { jobLoader } from './pages/JobPage';
 const App = () => {
   // Add new job
   const addJob = async (newJob) => {
-    const res = await fetch('/api/jobs', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(newJob),
-    });
-    return;
+    try {
+      await fetch('/api/jobs', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(newJob),
+      });
+    } catch (error) {
+      console.log('API unavailable, add job skipped');
+    }
   };
 
   // Delete job
   const deleteJob = async (id) => {
-    const res = await fetch(`/api/jobs/${id}`, {
-      method: 'DELETE',
-    });
-    return;
+    try {
+      await fetch(`/api/jobs/${id}`, {
+        method: 'DELETE',
+      });
+    } catch (error) {
+      console.log('API unavailable, delete job skipped');
+    }
   };
 
   // Update job
   const updateJob = async (job) => {
-    const res = await fetch(`/api/jobs/${job.id}`, {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(job),
-    });
-    return;
+    try {
+      await fetch(`/api/jobs/${job.id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(job),
+      });
+    } catch (error) {
+      console.log('API unavailable, update job skipped');
+    }
   };
 
   const router = createBrowserRouter(

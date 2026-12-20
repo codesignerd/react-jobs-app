@@ -2,6 +2,7 @@ import { PropTypes } from 'prop-types';
 import { useState, useEffect } from 'react';
 import JobListing from './JobListing';
 import Spinner from './Spinner';
+import { JOBS } from '../constants/jobs';
 
 const JobListings = ({ isHome = false }) => {
   const [jobs, setJobs] = useState([]);
@@ -15,7 +16,8 @@ const JobListings = ({ isHome = false }) => {
         const data = await res.json();
         setJobs(data);
       } catch (error) {
-        console.log('Error fetching data', error);
+        console.log('API unavailable, using fallback data');
+        setJobs(isHome ? JOBS.slice(0, 3) : JOBS);
       } finally {
         setLoading(false);
       }
